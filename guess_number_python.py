@@ -1,12 +1,14 @@
 import random
-n=random.randint(1,100)
-a=-1
-guess=0
-while(a!=n):
+target=random.randint(1,100)
+choosen=-1
+guesses=1
+while(choosen!=target):
     a=int(input("Guess the no:"))
-    guess+=1
-    if(a>n):
+    
+    if(choosen>target):
         print(f"enter lower number then {a} please")
-    else:
-        print(f"enter higher number than  {a}  please")   
-print(f"you guess is correct on {guess} guess ")        
+        guesses+=1
+    elif(choosen<target):
+        print(f"enter higher number than  {a}  please")
+        guesses+=1
+print(f"you guess is correct on {guesses} guess ")        
